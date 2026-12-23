@@ -1,0 +1,83 @@
+<!DOCTYPE html><html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Security</title><style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #050505;
+  color: #00ff66;
+  font-family: monospace;
+  text-align: center;
+  padding-top: 25vh;
+}
+
+h1 {
+  font-size: 27px;
+}
+
+#loading {
+  width: 80%;
+  height: 15px;
+  border: 1px solid #00ff66;
+  margin: 30px auto;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: #00ff66;
+  transition: width 0.3s;
+}
+
+#message {
+  font-size: 18px;
+}
+
+#prank {
+  display: none;
+  color: red;
+  font-size: 27px;
+  font-weight: bold;
+}
+</style></head><body><h1 id="title">SYSTEM ALERT ⚠️</h1><p id="message">Preparing Home Screen...</p><div id="loading">
+  <div id="bar"></div>
+</div><h2 id="count">5</h2><div id="prank">
+  😂 GOT YOU!<br><br>
+  IT'S JUST A PRANK!
+</div><script>
+let count = 5;
+let progress = 0;
+
+let timer = setInterval(() => {
+
+  progress += 20;
+  document.getElementById("bar").style.width =
+    progress + "%";
+
+  count--;
+
+  document.getElementById("count").innerText =
+    count > 0 ? count : "";
+
+  if (count <= 0) {
+    clearInterval(timer);
+
+    document.getElementById("title").style.display =
+      "none";
+
+    document.getElementById("message").style.display =
+      "none";
+
+    document.getElementById("loading").style.display =
+      "none";
+
+    document.getElementById("prank").style.display =
+      "block";
+  }
+
+}, 1000);
+</script></body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html><html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLACK SYSTEM</title><style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#000;
+ color:#00ff41;
+ font-family:monospace;
+ overflow:hidden;
+}
+
+canvas{
+ position:fixed;
+ inset:0;
+ z-index:0;
+}
+
+.scanlines{
+ position:fixed;
+ inset:0;
+ z-index:2;
+ pointer-events:none;
+ background:repeating-linear-gradient(
+ transparent 0px,
+ rgba(0,255,65,.04) 2px,
+ transparent 4px
+ );
+}
+
+.main{
+ position:relative;
+ z-index:3;
+ padding:15px;
+ height:100vh;
+ overflow:auto;
+ background:rgba(0,0,0,.65);
+}
+
+header{
+ text-align:center;
+ border:1px solid #00ff41;
+ padding:15px;
+ box-shadow:0 0 20px #00ff4155;
+}
+
+.logo{
+ font-size:27px;
+ font-weight:bold;
+ letter-spacing:4px;
+ text-shadow:0 0 15px #00ff41;
+ animation:glitch 2s infinite;
+}
+
+@keyframes glitch{
+ 0%,90%,100%{transform:none}
+ 92%{transform:translateX(3px)}
+ 94%{transform:translateX(-3px)}
+ 96%{transform:translateX(2px)}
+}
+
+.red{
+ color:red;
+ animation:blink .6s infinite;
+}
+
+@keyframes blink{
+ 50%{opacity:0}
+}
+
+.panel{
+ border:1px solid #00ff4166;
+ margin-top:15px;
+ padding:12px;
+ background:#001006aa;
+ box-shadow:0 0 10px #00ff4122;
+}
+
+.title{
+ color:#fff;
+ border-bottom:1px solid #00ff41;
+ padding-bottom:8px;
+}
+
+.terminal{
+ height:240px;
+ overflow:auto;
+ font-size:12px;
+ line-height:1.8;
+}
+
+.line{
+ margin:4px 0;
+}
+
+.prompt{color:#fff}
+.warning{color:red}
+.info{color:#00ccff}
+
+.bar{
+ height:12px;
+ border:1px solid #00ff41;
+ margin-top:10px;
+}
+
+.fill{
+ height:100%;
+ width:0%;
+ background:#00ff41;
+ box-shadow:0 0 15px #00ff41;
+ transition:width .5s;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.stat{
+ background:#001b08;
+ padding:12px;
+ text-align:center;
+ border:1px solid #00ff4155;
+}
+
+.stat b{
+ display:block;
+ font-size:20px;
+ margin-top:8px;
+}
+
+#finish{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#000;
+ text-align:center;
+ padding:30vh 15px 0;
+}
+
+#finish h1{
+ color:red;
+ font-size:32px;
+ text-shadow:0 0 20px red;
+}
+
+#finish p{
+ color:#00ff41;
+}
+
+button{
+ background:#000;
+ color:#00ff41;
+ border:1px solid #00ff41;
+ padding:13px 25px;
+ font-family:monospace;
+}
+
+</style></head><body><canvas id="matrix"></canvas>
+
+<div class="scanlines"></div><div class="main" id="main"><header>
+<div class="logo">☠ BLACK SYSTEM ☠</div>
+<p class="red">● SIMULATED SECURITY TERMINAL</p>
+<p>ACCESS LEVEL : GUEST</p>
+</header><div class="panel">
+<div class="title">[ SYSTEM STATUS ]</div>
+<p>STATUS : <span class="red">SCANNING</span></p>
+<p>NETWORK : VIRTUAL SIMULATION</p>
+<p>ENCRYPTION : ACTIVE</p>
+<p>FIREWALL : ENABLED</p>
+</div><div class="panel">
+<div class="title">[ LIVE TERMINAL ]</div>
+<div class="terminal" id="terminal">
+<div>> Booting BLACK SYSTEM...</div>
+</div>
+</div><div class="panel">
+<div class="title">[ SCAN PROGRESS ]</div>
+<div class="bar">
+<div class="fill" id="fill"></div>
+</div>
+<p id="percentage">0%</p>
+</div><div class="panel">
+<div class="title">[ DIGITAL DASHBOARD ]</div>
+<div class="grid">
+<div class="stat">
+CPU STATUS
+<b id="cpu">--%</b>
+</div>
+<div class="stat">
+SIGNAL
+<b id="signal">--%</b>
+</div>
+<div class="stat">
+SYSTEM
+<b>ONLINE</b>
+</div>
+<div class="stat">
+SECURITY
+<b>ACTIVE</b>
+</div>
+</div>
+</div><div class="panel" style="text-align:center">
+<p class="red">⚠ CINEMATIC PRANK SIMULATION ⚠</p>
+<p>NO REAL DEVICE ACCESS</p>
+</div></div><div id="finish">
+<h1>☠ YOU GOT PRANKED ☠</h1>
+<h2 style="color:#00ff41">SYSTEM OVERRIDE!</h2>
+<p>😂 YOUR DEVICE IS COMPLETELY SAFE!</p>
+<p>WELCOME TO THE DARK SIDE.</p>
+<button onclick="location.reload()">REBOOT SYSTEM</button>
+</div><script>
+
+// MATRIX RAIN
+
+const c=document.getElementById("matrix");
+const ctx=c.getContext("2d");
+
+function resize(){
+ c.width=innerWidth;
+ c.height=innerHeight;
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+let chars="01アイウエオカキクケコABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let size=14;
+let drops=Array(Math.floor(c.width/size)).fill(1);
+
+function matrix(){
+ ctx.fillStyle="rgba(0,0,0,.09)";
+ ctx.fillRect(0,0,c.width,c.height);
+ ctx.fillStyle="#00ff41";
+ ctx.font=size+"px monospace";
+
+ for(let i=0;i<drops.length;i++){
+  let t=chars[Math.floor(Math.random()*chars.length)];
+  ctx.fillText(t,i*size,drops[i]*size);
+
+  if(drops[i]*size>c.height && Math.random()>.975)
+   drops[i]=0;
+
+  drops[i]++;
+ }
+}
+
+setInterval(matrix,40);
+
+// TERMINAL COMMANDS
+
+let commands=[
+"> INITIALIZING BLACK SYSTEM...",
+"> LOADING VIRTUAL ENVIRONMENT...",
+"> CONNECTING TO DEMO SERVER...",
+"> STARTING SECURITY SCANNER...",
+"> ANALYZING DIGITAL SIGNAL...",
+"> CHECKING FIREWALL STATUS...",
+"> ENCRYPTION TEST: PASSED",
+"> GENERATING VIRTUAL REPORT...",
+"> FINAL SYSTEM DIAGNOSTIC...",
+"> SIMULATION COMPLETED!"
+];
+
+let i=0;
+let progress=0;
+
+let terminal=document.getElementById("terminal");
+
+let timer=setInterval(()=>{
+
+ if(i<commands.length){
+  let line=document.createElement("div");
+  line.className="line";
+  line.textContent=commands[i];
+  terminal.appendChild(line);
+  terminal.scrollTop=terminal.scrollHeight;
+  i++;
+ }
+
+ progress+=10;
+
+ document.getElementById("fill").style.width=progress+"%";
+ document.getElementById("percentage").textContent=progress+"%";
+
+ document.getElementById("cpu").textContent=
+ Math.floor(Math.random()*50+30)+"%";
+
+ document.getElementById("signal").textContent=
+ Math.floor(Math.random()*30+70)+"%";
+
+ if(progress>=100){
+  clearInterval(timer);
+
+  setTimeout(()=>{
+   document.getElementById("main").style.display="none";
+   document.getElementById("finish").style.display="block";
+  },1800);
+ }
+
+},1000);
+
+</script></body>
+</html>
